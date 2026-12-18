@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel · Design e Bots</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<section id="gate" class="card glass gate">
+  <h1>Painel</h1>
+  <p id="gate-msg" class="muted">Carregando…</p>
+  <button class="btn" id="gate-login">Entrar com Google</button>
+  <button class="btn ghost" id="gate-logout" hidden>Sair</button>
+  <a class="muted" href="index.html">← Voltar ao site</a>
+</section>
+
+<main id="dash" hidden>
+  <div class="dash-top">
+    <div><h1>Painel</h1><p class="muted">Pedidos, avaliações, serviços e trabalhos.</p></div>
+    <div class="acts"><a class="btn ghost sm" href="index.html">Ver site</a><button class="btn sm" id="logout">Sair</button></div>
+  </div>
+
+  <div class="kpis">
+    <div class="glass kpi"><small>Novos</small><b id="k-novo">0</b></div>
+    <div class="glass kpi"><small>Em andamento</small><b id="k-and">0</b></div>
+    <div class="glass kpi"><small>Entregues</small><b id="k-ent">0</b></div>
+    <div class="glass kpi"><small>Faturamento</small><b id="k-money">R$ 0,00</b></div>
+    <div class="glass kpi"><small>Nota média</small><b id="k-avg">–</b></div>
+    <div class="glass kpi"><small>Avaliações</small><b id="k-rev">0</b></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="pedidos">Pedidos</button>
+    <button class="tab" data-tab="avaliacoes">Avaliações</button>
+    <button class="tab" data-tab="servicos">Serviços</button>
+    <button class="tab" data-tab="trabalhos">Trabalhos</button>
+  </div>
+
+  <section class="pane" id="tab-pedidos">
+    <select id="f-status" class="filter">
+      <option value="all">Todos os status</option><option value="novo">Novos</option><option value="em_andamento">Em andamento</option><option value="entregue">Entregues</option><option value="cancelado">Cancelados</option>
+    </select>
+    <div class="stack" id="orders"></div>
+  </section>
+
+  <section class="pane" id="tab-avaliacoes" hidden><div class="stack" id="reviews-admin"></div></section>
+
+  <section class="pane" id="tab-servicos" hidden>
+    <form class="glass form" id="form-svc">
+      <input type="hidden" id="s-id">
+      <label>Nome <input id="s-name" required maxlength="80"></label>
+      <label>Preço (R$) <input id="s-price" type="number" min="0" step="0.01" required></label>
+      <label>Descrição <input id="s-desc" maxlength="200"></label>
+      <label class="row"><input type="checkbox" id="s-active" checked> Mostrar no site</label>
+      <div class="acts"><button class="btn" type="submit">Salvar serviço</button></div>
+    </form>
+    <div class="stack" id="svc-list"></div>
+  </section>
+
+  <section class="pane" id="tab-trabalhos" hidden>
+    <form class="glass form" id="form-work">
+      <label>Título <input id="w-title" required maxlength="80"></label>
+      <label>Categoria <select id="w-cat"><option value="design">Design</option><option value="bot">Bot</option></select></label>
+      <label>Link da imagem (https, opcional) <input id="w-img" type="url"></label>
+      <div class="acts"><button class="btn" type="submit">Adicionar trabalho</button></div>
+    </form>
+    <div class="stack" id="works-admin"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="painel.js"></script>
+</body>
+</html>
