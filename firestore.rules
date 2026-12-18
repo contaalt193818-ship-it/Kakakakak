@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == "contadono0010@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    match /services/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /works/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /orders/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'novo'
+        && request.resource.data.serviceId is string
+        && request.resource.data.price is number
+        && get(/databases/$(database)/documents/services/$(request.resource.data.serviceId)).data.price == request.resource.data.price;
+      allow update, delete: if isAdmin();
+    }
+
+    match /reviews/{orderId} {
+      allow read: if resource.data.visible == true
+        || isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.orderId == orderId
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 600
+        && request.resource.data.visible == true
+        && get(/databases/$(database)/documents/orders/$(orderId)).data.uid == request.auth.uid
+        && get(/databases/$(database)/documents/orders/$(orderId)).data.status == 'entregue';
+      allow update, delete: if isAdmin();
+    }
+  }
+}

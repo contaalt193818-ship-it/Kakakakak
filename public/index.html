@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design e Bots · Portfólio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="topbar">
+  <a class="brand" href="#top">✦ Seu Nome</a>
+  <div class="links"><a href="#trabalhos">Trabalhos</a><a href="#servicos">Serviços</a><a href="#avaliacoes">Avaliações</a><a href="painel.html" id="nav-admin" hidden>Painel</a></div>
+  <div class="who">
+    <button class="btn sm" id="btn-login">Entrar com Google</button>
+    <div id="user-box" class="who" hidden><img id="user-pic" alt="" width="30" height="30"><span id="user-name"></span><button class="btn sm ghost" id="btn-logout">Sair</button></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <p class="kicker">Design e bots sob encomenda</p>
+  <h1>Logos, banners e bots <span class="grad">do seu jeito</span></h1>
+  <p class="lead">Escolha um serviço, faça o pedido e acompanhe por aqui. Depois da entrega, você avalia.</p>
+  <div class="cta"><a class="btn" href="#servicos">Ver serviços</a><a class="btn ghost" href="#trabalhos">Ver trabalhos</a></div>
+</header>
+
+<section id="mine" hidden>
+  <h2>Meus pedidos</h2>
+  <div class="stack" id="my-list"></div>
+</section>
+
+<section id="trabalhos">
+  <h2>Trabalhos</h2>
+  <div class="tabs"><button class="tab on" data-f="all">Tudo</button><button class="tab" data-f="design">Design</button><button class="tab" data-f="bot">Bots</button></div>
+  <div class="grid" id="works"></div>
+</section>
+
+<section id="servicos">
+  <h2>Serviços e preços</h2>
+  <div class="grid" id="services"></div>
+</section>
+
+<section id="avaliacoes">
+  <h2>Avaliações</h2>
+  <p class="sub"><b id="avg">–</b> de média · <span id="avg-n">0 avaliações</span></p>
+  <div class="grid" id="reviews"></div>
+</section>
+
+<footer class="muted">Feito com 💜 · Seu Nome</footer>
+
+<dialog id="dlg-order">
+  <form class="form" id="form-order">
+    <h2>Novo pedido</h2>
+    <label>Serviço <select name="serviceId" id="o-svc" required></select></label>
+    <label>Seu nome <input name="name" id="o-name" required maxlength="80"></label>
+    <label>Como prefere ser contatado <input name="contact" id="o-contact" required maxlength="120" placeholder="WhatsApp, Discord ou e-mail"></label>
+    <label>Sua ideia <textarea name="idea" rows="4" required maxlength="1200" placeholder="Cores, estilo, referências..."></textarea></label>
+    <p class="muted small">O pagamento é combinado comigo depois que eu aprovar o pedido.</p>
+    <div class="acts"><button class="btn" type="submit">Enviar pedido</button><button class="btn ghost" type="button" data-close>Cancelar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-review">
+  <form class="form" id="form-review">
+    <h2>Avaliar pedido</h2>
+    <p class="muted" id="r-svc"></p>
+    <input type="hidden" name="orderId" id="r-order">
+    <input type="hidden" name="rating" id="r-rating" value="5">
+    <div class="stars" id="r-stars"><button type="button" aria-label="1 estrela">★</button><button type="button" aria-label="2 estrelas">★</button><button type="button" aria-label="3 estrelas">★</button><button type="button" aria-label="4 estrelas">★</button><button type="button" aria-label="5 estrelas">★</button></div>
+    <label>Comentário (opcional) <textarea name="comment" rows="3" maxlength="600"></textarea></label>
+    <div class="acts"><button class="btn" type="submit">Enviar avaliação</button><button class="btn ghost" type="button" data-close>Cancelar</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>
